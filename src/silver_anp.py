@@ -4,18 +4,35 @@ from pyspark.sql import functions as F
 ENTRADA_RAW = "saida/raw/anp"
 SAIDA_SILVER = "saida/silver/anp"
 
-
-def tratar(df):
-    df = df.withColumn("data_da_coleta", F.to_date(F.col("data_da_coleta"), "dd/MM/yyyy")) #trata a data
+def converter_tipos(df):
+    df = df.withColumn("data_da_coleta", F.to_date(F.col("data_da_coleta"), "dd/MM/yyyy"))
 
     for c in ["valor_de_venda", "valor_de_compra"]:
         df = df.withColumn(
             c,
             F.regexp_replace(F.col(c), ",", ".").cast("decimal(10,2)"),
         )
-    
-    df = df.withColumn("numero_rua", F.col("numero_rua").cast("string")) # convertido em texto devido a excessões como: S/N e etc.
 
+    return df
+
+def remover_espacos_das_colunas_texto(df):
+    colunas_texto = [c for c, tipo in df.dtypes if tipo == "string"]
+    for c in colunas_texto:
+        df = df.withColumn(c, F.trim(F.col(c)))
+    return df
+
+
+def converter_texto_vazio_em_nulo(df):
+    colunas_texto = [c for c, tipo in df.dtypes if tipo == "string"]
+    for c in colunas_texto:
+        df = df.withColumn(c, F.when(F.col(c) == "", None).otherwise(F.col(c)))
+    return df
+
+
+def tratar(df):
+    df = converter_tipos(df)
+    df = remover_espacos_das_colunas_texto(df)
+    df = converter_texto_vazio_em_nulo(df)
     return df
 
 
