@@ -9,7 +9,8 @@ O projeto segue a arquitetura em camadas **Raw → Silver → Gold**.
 |---|---|
 | Raw ANP | Concluída |
 | Silver ANP | Concluída |
-| Banco Central (Raw e Silver) | A fazer |
+| Banco Central Raw | Concluída |
+| Banco Central Silver | A fazer |
 | Unificação ANP + Banco Central | A fazer |
 | Gold (tabelas analíticas) | A fazer |
 
