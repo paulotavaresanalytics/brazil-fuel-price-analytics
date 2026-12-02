@@ -8,7 +8,7 @@ O projeto segue a arquitetura em camadas **Raw → Silver → Gold**.
 | Etapa | Status |
 |---|---|
 | Raw ANP | Concluída |
-| Silver ANP | Em andamento (tipos convertidos) |
+| Silver ANP | Concluída |
 | Banco Central (Raw e Silver) | A fazer |
 | Unificação ANP + Banco Central | A fazer |
 | Gold (tabelas analíticas) | A fazer |
@@ -55,8 +55,8 @@ Lê o Parquet da Raw, aplica os tipos corretos e grava em `saida/silver/anp`. O 
 | `regiao_sigla`, `estado_sigla`, `municipio`, `revenda` | string | sem alteração |
 | `cnpj_da_revenda`, `cep` | string | mantidos como texto para preservar zeros e pontuação |
 | `nome_da_rua`, `complemento`, `bairro` | string | sem alteração |
-| `numero_rua` | string | pode ter valores como `S/N` |
-| `produto`, `unidade_de_medida`, `bandeira` | string | sem alteração |
+| `numero_rua` | string | pode ter valores como `Sem número` |
+| `produto`, `unidade_de_medida`, `bandeira` | string | padronizada (maiúsculas, sem acentos) |
 | `data_da_coleta` | date | convertida de `dd/MM/yyyy` |
 | `valor_de_venda` | decimal(10,2) | vírgula decimal trocada por ponto na conversão |
 | `valor_de_compra` | decimal(10,2) | ver decisão abaixo |
