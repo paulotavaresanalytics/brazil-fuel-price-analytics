@@ -63,9 +63,9 @@ Lê o Parquet da Raw, aplica os tipos corretos e grava em `saida/silver/anp`. O 
 
 O Spark armazena decimais com ponto. A vírgula como separador fica para a camada de apresentação.
 
-## Qualidade dos dados (Silver, janeiro/2026)
+## Qualidade dos dados (Silver, 02/01 a 29/06/2026)
 
-Total de 422.418 linhas.
+Total de 422.412 linhas.
 
 | Coluna | Nulos | Leitura |
 |---|---|---|
