@@ -37,7 +37,10 @@ def main() -> None:
 
     gold = preco_mes.join(dolar_mes, on="mes", how="left")
 
-    print(gold.count())  # deve continuar 908
+    gold = gold.withColumn(
+    "preco_medio_usd",
+    F.round(F.col("preco_medio") / F.col("dolar_medio"), 4),
+)
 
     gold.select(
         F.sum(F.col("dolar_medio").isNull().cast("int")).alias("sem_dolar")
@@ -47,7 +50,7 @@ def main() -> None:
 
     # organiza a gravação em parquet
     gold = gold.select(
-    "estado_sigla", "produto", "mes", "preco_medio", "qtd_coletas", "dolar_medio"
+    "estado_sigla", "produto", "mes", "preco_medio", "qtd_coletas", "dolar_medio", "preco_medio_usd"
 )
 
     gold.write.mode("overwrite").parquet(SAIDA_GOLD)
